@@ -1,0 +1,62 @@
+.item {
+  padding-bottom: clamp(1rem, 1.7vw, 3rem);
+  border-bottom: 1px solid #d4d4d4;
+}
+.trigger {
+  display: flex;
+  min-height: clamp(6rem, 5.1vw, 9.125rem);
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: clamp(1.25rem, 1.4vw, 2.5rem) 0;
+  font-size: clamp(1.125rem, 1.125vw, 2rem);
+  font-weight: 600;
+  line-height: 1.5;
+  list-style: none;
+  cursor: pointer;
+}
+.trigger::-webkit-details-marker {
+  display: none;
+}
+.indicator {
+  position: relative;
+  display: block;
+  width: clamp(2.75rem, 2.25vw, 4rem);
+  aspect-ratio: 1;
+  flex-shrink: 0;
+  border: 1px solid #d4d4d4;
+  border-radius: 50%;
+  transition: border-color var(--duration-normal) var(--ease-smooth);
+}
+.trigger:hover .indicator,
+.trigger:focus-visible .indicator,
+.item[open] .indicator {
+  border-color: var(--color-near-black);
+}
+.indicator::before,
+.indicator::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  background: currentColor;
+  transform: translate(-50%, -50%);
+  content: "";
+}
+.indicator::before {
+  width: 32%;
+  height: 1.5px;
+}
+.indicator::after {
+  width: 1.5px;
+  height: 32%;
+  transition: opacity var(--duration-normal) var(--ease-smooth);
+}
+.item[open] .indicator::after {
+  opacity: 0;
+}
+.answer {
+  padding-right: clamp(0rem, 1.4vw, 2.5rem);
+  color: var(--color-dark-gray);
+  font-size: clamp(1rem, 1.05vw, 1.875rem);
+  line-height: 1.6;
+}

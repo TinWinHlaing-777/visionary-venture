@@ -3,7 +3,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Menu } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { NavigationLink } from "@/components/layout/NavigationLink";
 import {
   Sheet,
   SheetClose,
@@ -12,15 +13,21 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { navigation } from "@/config/navigation";
+import { businessCta, navigation } from "@/config/navigation";
+import { cn } from "@/lib/utils";
 
 export function MobileNavbar() {
   const [open, setOpen] = useState(false);
   return (
-    <div className="md:hidden">
+    <div className="xl:hidden">
       <Sheet open={open} onOpenChange={setOpen}>
         <SheetTrigger asChild>
-          <Button variant="ghost" size="icon" aria-label="Open navigation">
+          <Button
+            variant="ghost"
+            size="icon"
+            aria-label="Open navigation"
+            className="[&_svg]:size-5"
+          >
             <Menu aria-hidden="true" />
           </Button>
         </SheetTrigger>
@@ -32,17 +39,28 @@ export function MobileNavbar() {
               {navigation.map((item) => (
                 <li key={item.href}>
                   <SheetClose asChild>
-                    <Link
+                    <NavigationLink
                       href={item.href}
-                      className="flex min-h-11 items-center rounded-md px-3 text-lg hover:bg-accent"
+                      className="flex w-fit text-lg"
                     >
                       {item.label}
-                    </Link>
+                    </NavigationLink>
                   </SheetClose>
                 </li>
               ))}
             </ul>
           </nav>
+          <SheetClose asChild>
+            <Link
+              href={businessCta.href}
+              className={cn(
+                buttonVariants(),
+                "mt-auto min-h-12 rounded-[2px] bg-charcoal text-white hover:bg-dark-gray",
+              )}
+            >
+              {businessCta.label}
+            </Link>
+          </SheetClose>
         </SheetContent>
       </Sheet>
     </div>

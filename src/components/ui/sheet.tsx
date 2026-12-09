@@ -16,11 +16,11 @@ export function SheetContent({
 }: ComponentProps<typeof Dialog.Content>) {
   return (
     <Dialog.Portal>
-      <Dialog.Overlay className="fixed inset-0 z-50 bg-black/50" />
+      <Dialog.Overlay className="fade-surface fixed inset-0 z-50 bg-black/50" />
       <Dialog.Content
         data-slot="sheet-content"
         className={cn(
-          "fixed inset-y-0 right-0 z-50 flex h-full w-[min(22rem,90vw)] flex-col gap-6 border-l bg-background p-6 shadow-lg",
+          "fade-surface fixed inset-y-0 right-0 z-50 flex h-full w-[min(22rem,90vw)] flex-col gap-6 border-l bg-background p-6 shadow-lg",
           className,
         )}
         {...props}

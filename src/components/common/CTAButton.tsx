@@ -16,6 +16,7 @@ export function CTAButton({
 >) {
   return (
     <Link
+      data-interactive-action
       href={href}
       className={cn(buttonVariants({ variant, size }), className)}
     >

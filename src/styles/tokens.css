@@ -8,6 +8,8 @@
   --color-off-white: #f7f7f7;
   --color-white: #ffffff;
   --shadow-card: 0 8px 32px rgb(0 0 0 / 0.06);
+  --default-transition-duration: 350ms;
+  --default-transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
   /* Tailwind's standard sm/md/lg/xl/2xl breakpoints are retained. */
 }
 
@@ -26,8 +28,19 @@
   --gutter: clamp(1.25rem, 4vw, 4rem);
   --section-space: clamp(4rem, 9vw, 8rem);
   --card-space: clamp(1.5rem, 3vw, 2.5rem);
-  --duration-fast: 150ms;
-  --duration-normal: 300ms;
+  --duration-fast: 220ms;
+  --duration-normal: var(--default-transition-duration);
+  --duration-fade: 1000ms;
+  --ease-smooth: var(--default-transition-timing-function);
+  --header-height: 5rem;
+  --editorial-section-space: clamp(4rem, 7.6vw, 13.5rem);
+  --editorial-gutter: clamp(1.25rem, 7.6vw, 13.5rem);
+}
+
+@media (min-width: 80rem) {
+  :root {
+    --header-height: clamp(5.5rem, 5.9vw, 10.5rem);
+  }
 }
 
 .surface-inverse,

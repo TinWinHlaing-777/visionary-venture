@@ -1,6 +1,7 @@
 import type { ComponentPropsWithoutRef } from "react";
 import { MainContainer } from "@/components/layout/MainContainer";
 import { cn } from "@/lib/utils";
+import { Reveal } from "@/components/animations/Reveal";
 
 interface SectionContainerProps extends ComponentPropsWithoutRef<"section"> {
   surface?: "default" | "inverse";
@@ -23,7 +24,9 @@ export function SectionContainer({
       )}
       {...props}
     >
-      <MainContainer>{children}</MainContainer>
+      <Reveal className="w-full">
+        <MainContainer>{children}</MainContainer>
+      </Reveal>
     </section>
   );
 }

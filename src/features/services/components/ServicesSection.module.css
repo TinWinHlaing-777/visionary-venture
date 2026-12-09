@@ -1,0 +1,133 @@
+.section {
+  padding: var(--editorial-section-space) var(--editorial-gutter);
+  background: var(--color-white);
+  color: var(--color-near-black);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  margin-top: clamp(3rem, 4.2vw, 7.5rem);
+  overflow: hidden;
+  border: 1px solid var(--color-light-gray);
+  border-radius: 0.5rem;
+  background: var(--color-light-gray);
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding: clamp(1.5rem, 2.25vw, 4rem);
+  background: var(--color-white);
+  transition: background-color var(--duration-normal) var(--ease-smooth);
+}
+
+.card:hover,
+.card:focus-within {
+  background: var(--color-off-white);
+}
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+.icon {
+  display: flex;
+  width: clamp(3rem, 3.35vw, 6rem);
+  aspect-ratio: 1;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-near-black);
+  border-radius: clamp(0.375rem, 0.4vw, 0.75rem);
+  transition:
+    background-color var(--duration-normal) var(--ease-smooth),
+    color var(--duration-normal) var(--ease-smooth);
+}
+.icon svg {
+  width: 40%;
+  height: 40%;
+}
+.card:hover .icon,
+.card:focus-within .icon {
+  background: var(--color-charcoal);
+  color: var(--color-white);
+}
+.number {
+  color: var(--color-medium-gray);
+  font-size: clamp(0.875rem, 0.85vw, 1.5rem);
+  font-variant-numeric: tabular-nums;
+}
+.cardTitle {
+  margin-top: clamp(1.75rem, 2vw, 3.5rem);
+  font-size: clamp(1.25rem, 1.3vw, 2.375rem);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.025em;
+}
+.description,
+.details dd {
+  color: var(--color-dark-gray);
+  font-size: clamp(1rem, 1vw, 1.875rem);
+  line-height: 1.6;
+}
+.description {
+  margin-top: clamp(1rem, 1vw, 1.875rem);
+}
+.details {
+  margin-top: clamp(2rem, 2vw, 3.75rem);
+}
+.details dt {
+  color: var(--muted-foreground);
+  font-size: clamp(0.75rem, 0.85vw, 1.5rem);
+  line-height: 1.5;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.details dd {
+  margin-top: clamp(0.5rem, 0.55vw, 1rem);
+}
+.value {
+  margin-top: clamp(1.25rem, 1.4vw, 2.5rem);
+  padding-top: clamp(1.25rem, 1.4vw, 2.5rem);
+  border-top: 1px solid var(--color-light-gray);
+}
+.actionRow {
+  margin-top: auto;
+  padding-top: clamp(2rem, 2.25vw, 4rem);
+}
+.action {
+  display: inline-flex;
+  min-height: 2.75rem;
+  width: fit-content;
+  align-items: center;
+  gap: clamp(0.5rem, 0.6vw, 1.125rem);
+  align-self: flex-start;
+  font-size: clamp(1rem, 1vw, 1.875rem);
+  font-weight: 500;
+  line-height: 1.6;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 0.25em;
+  transition: text-decoration-color var(--duration-normal) var(--ease-smooth);
+}
+.action:hover {
+  text-decoration-color: currentColor;
+}
+.action svg {
+  width: 1em;
+  height: 1em;
+}
+@media (max-width: 1199px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 639px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

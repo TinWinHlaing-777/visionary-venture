@@ -1,0 +1,80 @@
+.section {
+  padding: var(--editorial-section-space) var(--editorial-gutter);
+  border-bottom: 1px solid var(--color-light-gray);
+  background: var(--color-white);
+  color: var(--color-near-black);
+}
+
+.stages {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(2rem, 2.25vw, 4rem);
+  margin-top: clamp(3rem, 4.2vw, 7.5rem);
+  list-style: none;
+}
+
+.stage {
+  min-width: 0;
+}
+
+.marker {
+  position: relative;
+  height: clamp(0.75rem, 0.85vw, 1.5rem);
+  margin-bottom: clamp(1.5rem, 1.7vw, 3rem);
+}
+
+.marker::before {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: var(--color-light-gray);
+  content: "";
+}
+
+.marker::after {
+  position: absolute;
+  inset: 0 auto 0 0;
+  height: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--color-near-black);
+  content: "";
+}
+
+.number {
+  color: var(--muted-foreground);
+  font-size: clamp(0.875rem, 0.95vw, 1.75rem);
+  line-height: 1.5;
+  letter-spacing: 0.15em;
+  font-variant-numeric: tabular-nums;
+}
+
+.title {
+  margin-top: clamp(0.875rem, 1vw, 1.75rem);
+  font-size: clamp(1.25rem, 1.3vw, 2.375rem);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.025em;
+}
+
+.description {
+  margin-top: clamp(1rem, 1vw, 1.875rem);
+  color: var(--color-dark-gray);
+  font-size: clamp(1rem, 1.05vw, 1.875rem);
+  line-height: 1.6;
+}
+
+@media (max-width: 1023px) {
+  .stages {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 3rem;
+  }
+}
+
+@media (max-width: 639px) {
+  .stages {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

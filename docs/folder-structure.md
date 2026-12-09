@@ -13,13 +13,27 @@ Visionary_Venture_Offical_Webpage/
 ├── AGENTS.md
 ├── components.json
 ├── docs/
+│   ├── about-reference.md
+│   ├── approach-reference.md
 │   ├── architecture.md
+│   ├── audience-reference.md
+│   ├── contact-reference.md
+│   ├── contact-email-setup.md
 │   ├── content-inventory.md
 │   ├── dependencies.md
 │   ├── deployment.md
 │   ├── design-system.md
 │   ├── development-guide.md
+│   ├── faq-reference.md
 │   ├── folder-structure.md
+│   ├── footer-reference.md
+│   ├── hero-reference.md
+│   ├── insights-reference.md
+│   ├── motion-reference.md
+│   ├── pricing-reference.md
+│   ├── principles-reference.md
+│   ├── process-reference.md
+│   ├── services-reference.md
 │   └── verification.md
 ├── eslint.config.mjs
 ├── next-env.d.ts
@@ -37,14 +51,23 @@ Visionary_Venture_Offical_Webpage/
 │   ├── icons/
 │   │   └── .gitkeep
 │   ├── images/
+│   │   ├── about/
+│   │   │   ├── minimalist-interior.jpg
+│   │   │   └── tin-win-hlaing.webp
 │   │   ├── backgrounds/
 │   │   │   └── .gitkeep
 │   │   ├── brand/
-│   │   │   └── .gitkeep
+│   │   │   ├── .gitkeep
+│   │   │   ├── visionary-venture-logo-on-white.png
+│   │   │   └── visionary-venture-logo.png
 │   │   ├── case-studies/
 │   │   │   └── .gitkeep
 │   │   ├── hero/
-│   │   │   └── .gitkeep
+│   │   │   ├── .gitkeep
+│   │   │   └── abstract-architecture.png
+│   │   ├── home/
+│   │   │   ├── retail-fabrics-packaging.jpg
+│   │   │   └── strategy-planning-desk.jpg
 │   │   ├── placeholders/
 │   │   │   └── .gitkeep
 │   │   ├── portfolio/
@@ -68,6 +91,10 @@ Visionary_Venture_Offical_Webpage/
 │   │   │   │   └── page.tsx
 │   │   │   ├── contact/
 │   │   │   │   └── page.tsx
+│   │   │   ├── insights/
+│   │   │   │   ├── [slug]/
+│   │   │   │   │   └── page.tsx
+│   │   │   │   └── page.tsx
 │   │   │   ├── layout.tsx
 │   │   │   ├── page.tsx
 │   │   │   ├── portfolio/
@@ -76,7 +103,11 @@ Visionary_Venture_Offical_Webpage/
 │   │   │   │   └── page.tsx
 │   │   │   ├── pricing/
 │   │   │   │   └── page.tsx
-│   │   │   └── services/
+│   │   │   ├── privacy/
+│   │   │   │   └── page.tsx
+│   │   │   ├── services/
+│   │   │   │   └── page.tsx
+│   │   │   └── terms/
 │   │   │       └── page.tsx
 │   │   ├── api/
 │   │   │   ├── contact/
@@ -87,7 +118,6 @@ Visionary_Venture_Offical_Webpage/
 │   │   ├── favicon.ico
 │   │   ├── globals.css
 │   │   ├── layout.tsx
-│   │   ├── loading.tsx
 │   │   ├── not-found.tsx
 │   │   ├── opengraph-image.tsx
 │   │   ├── robots.ts
@@ -96,21 +126,42 @@ Visionary_Venture_Offical_Webpage/
 │   │   ├── animations/
 │   │   │   ├── FadeIn.tsx
 │   │   │   ├── MotionProvider.tsx
+│   │   │   ├── motionSettings.ts
 │   │   │   ├── Reveal.tsx
 │   │   │   └── StaggerContainer.tsx
 │   │   ├── common/
 │   │   │   ├── BrandLogo.tsx
 │   │   │   ├── CTAButton.tsx
 │   │   │   ├── DevelopmentPlaceholder.tsx
+│   │   │   ├── EditorialHeading.module.css
+│   │   │   ├── EditorialHeading.tsx
+│   │   │   ├── EditorialProse.module.css
+│   │   │   ├── EditorialProse.tsx
+│   │   │   ├── FAQItem.module.css
+│   │   │   ├── FAQItem.tsx
+│   │   │   ├── ImageCarousel.module.css
+│   │   │   ├── ImageCarousel.tsx
+│   │   │   ├── NextStepSection.module.css
+│   │   │   ├── NextStepSection.tsx
+│   │   │   ├── NumberedColumns.module.css
+│   │   │   ├── NumberedColumns.tsx
+│   │   │   ├── PageHero.module.css
+│   │   │   ├── PageHero.tsx
 │   │   │   ├── ResponsiveImage.tsx
 │   │   │   ├── SectionHeading.tsx
 │   │   │   └── SkipToContent.tsx
 │   │   ├── layout/
+│   │   │   ├── Footer.module.css
 │   │   │   ├── Footer.tsx
+│   │   │   ├── FooterNavigation.tsx
+│   │   │   ├── Header.module.css
 │   │   │   ├── Header.tsx
 │   │   │   ├── MainContainer.tsx
 │   │   │   ├── MobileNavbar.tsx
 │   │   │   ├── Navbar.tsx
+│   │   │   ├── NavigationLink.tsx
+│   │   │   ├── ScrollControls.module.css
+│   │   │   ├── ScrollControls.tsx
 │   │   │   └── SectionContainer.tsx
 │   │   ├── providers/
 │   │   │   └── .gitkeep
@@ -131,6 +182,7 @@ Visionary_Venture_Offical_Webpage/
 │   │   ├── contact.ts
 │   │   ├── faq.ts
 │   │   ├── home.ts
+│   │   ├── insights.ts
 │   │   ├── portfolio.ts
 │   │   ├── pricing.ts
 │   │   ├── services.ts
@@ -139,21 +191,55 @@ Visionary_Venture_Offical_Webpage/
 │   ├── features/
 │   │   ├── about/
 │   │   │   └── components/
-│   │   │       └── .gitkeep
+│   │   │       ├── .gitkeep
+│   │   │       ├── AboutApproachSection.tsx
+│   │   │       ├── AboutIntroductionSection.tsx
+│   │   │       ├── AboutPage.module.css
+│   │   │       ├── AboutValuesSection.tsx
+│   │   │       ├── EngagementTermsSection.tsx
+│   │   │       ├── FounderProfileSection.tsx
+│   │   │       ├── PrincipleIcon.tsx
+│   │   │       ├── PrincipleRow.tsx
+│   │   │       ├── PrinciplesSection.module.css
+│   │   │       ├── PrinciplesSection.tsx
+│   │   │       └── ValueCard.tsx
 │   │   ├── contact/
 │   │   │   ├── components/
-│   │   │   │   ├── ContactForm.tsx
-│   │   │   │   └── ContactSection.tsx
+│   │   │   │   ├── ContactConfidentialitySection.tsx
+│   │   │   │   ├── ContactDetailsSidebar.tsx
+│   │   │   │   ├── ContactPage.module.css
+│   │   │   │   ├── ContactQuestionsSection.tsx
+│   │   │   │   ├── ContactSection.tsx
+│   │   │   │   ├── ContactVerification.tsx
+│   │   │   │   ├── EnquiryField.tsx
+│   │   │   │   ├── EnquiryForm.tsx
+│   │   │   │   ├── HomeContactSection.module.css
+│   │   │   │   └── HomeContactSection.tsx
 │   │   │   ├── schemas/
 │   │   │   │   └── contact.schema.ts
 │   │   │   └── server/
+│   │   │       ├── contactConfig.ts
+│   │   │       ├── contactProtection.ts
 │   │   │       └── submitContact.ts
 │   │   ├── faq/
 │   │   │   └── components/
-│   │   │       └── .gitkeep
+│   │   │       ├── .gitkeep
+│   │   │       ├── FAQSection.module.css
+│   │   │       └── FAQSection.tsx
 │   │   ├── home/
 │   │   │   └── components/
-│   │   │       └── HeroSection.tsx
+│   │   │       ├── ApproachSection.module.css
+│   │   │       ├── ApproachSection.tsx
+│   │   │       ├── ApproachStepCard.tsx
+│   │   │       ├── AudienceSection.module.css
+│   │   │       ├── AudienceSection.tsx
+│   │   │       ├── AudienceSegmentRow.tsx
+│   │   │       ├── ConsultingProcessSection.module.css
+│   │   │       ├── ConsultingProcessSection.tsx
+│   │   │       ├── ConsultingStageCard.tsx
+│   │   │       ├── HeroSection.module.css
+│   │   │       ├── HeroSection.tsx
+│   │   │       └── HeroVisual.tsx
 │   │   ├── portfolio/
 │   │   │   ├── components/
 │   │   │   │   └── .gitkeep
@@ -161,19 +247,54 @@ Visionary_Venture_Offical_Webpage/
 │   │   │       └── .gitkeep
 │   │   ├── pricing/
 │   │   │   ├── components/
-│   │   │   │   └── .gitkeep
+│   │   │   │   ├── .gitkeep
+│   │   │   │   ├── CustomEngagementCallout.tsx
+│   │   │   │   ├── CustomPackageBuilder.tsx
+│   │   │   │   ├── CustomPackageSection.tsx
+│   │   │   │   ├── PricingComparisonSection.tsx
+│   │   │   │   ├── PricingExclusionsSection.tsx
+│   │   │   │   ├── PricingFAQSection.tsx
+│   │   │   │   ├── PricingHeroSection.tsx
+│   │   │   │   ├── PricingPackageSection.tsx
+│   │   │   │   ├── PricingPage.module.css
+│   │   │   │   ├── PricingPlanCard.tsx
+│   │   │   │   ├── PricingSection.module.css
+│   │   │   │   └── PricingSection.tsx
+│   │   │   ├── lib/
+│   │   │   │   └── customPackage.ts
 │   │   │   └── types/
 │   │   │       └── .gitkeep
+│   │   ├── insights/
+│   │   │   └── components/
+│   │   │       ├── InsightArticleBody.tsx
+│   │   │       ├── InsightArticleHeader.tsx
+│   │   │       ├── InsightCard.tsx
+│   │   │       ├── InsightSidebar.tsx
+│   │   │       ├── Insights.module.css
+│   │   │       └── InsightsListing.tsx
 │   │   ├── services/
 │   │   │   ├── components/
-│   │   │   │   └── .gitkeep
+│   │   │   │   ├── .gitkeep
+│   │   │   │   ├── ServiceCard.tsx
+│   │   │   │   ├── ServiceEngagementSection.tsx
+│   │   │   │   ├── ServiceGrid.tsx
+│   │   │   │   ├── ServiceIcon.tsx
+│   │   │   │   ├── ServicePanels.tsx
+│   │   │   │   ├── ServiceSummary.tsx
+│   │   │   │   ├── ServicesHeroSection.tsx
+│   │   │   │   ├── ServicesPage.module.css
+│   │   │   │   ├── ServicesScopeSection.tsx
+│   │   │   │   ├── MyanmarContextSection.tsx
+│   │   │   │   ├── ServicesSection.module.css
+│   │   │   │   └── ServicesSection.tsx
 │   │   │   └── types/
 │   │   │       └── .gitkeep
 │   │   └── testimonials/
 │   │       └── components/
 │   │           └── .gitkeep
 │   ├── hooks/
-│   │   └── .gitkeep
+│   │   ├── .gitkeep
+│   │   └── useCarouselProgress.ts
 │   ├── lib/
 │   │   ├── email/
 │   │   │   └── email.service.ts
@@ -186,6 +307,7 @@ Visionary_Venture_Offical_Webpage/
 │   │       └── .gitkeep
 │   ├── styles/
 │   │   ├── animations.css
+│   │   ├── surfaces.css
 │   │   ├── tokens.css
 │   │   └── typography.css
 │   ├── test/
@@ -193,15 +315,39 @@ Visionary_Venture_Offical_Webpage/
 │   └── types/
 │       ├── common.ts
 │       ├── content.ts
+│       ├── insights.ts
 │       └── navigation.ts
 ├── tests/
 │   ├── components/
-│   │   └── foundation.test.tsx
+│   │   ├── about.test.tsx
+│   │   ├── contact-page.test.tsx
+│   │   ├── faq.test.tsx
+│   │   ├── foundation.test.tsx
+│   │   ├── home-contact.test.tsx
+│   │   ├── pricing.test.tsx
+│   │   └── services.test.tsx
 │   ├── e2e/
-│   │   └── home.spec.ts
+│   │   ├── about-carousel.spec.ts
+│   │   ├── about.spec.ts
+│   │   ├── contact.spec.ts
+│   │   ├── fade-effects.spec.ts
+│   │   ├── faq.spec.ts
+│   │   ├── footer.spec.ts
+│   │   ├── home-contact.spec.ts
+│   │   ├── home.spec.ts
+│   │   ├── insights.spec.ts
+│   │   ├── navigation.spec.ts
+│   │   ├── page-experience.spec.ts
+│   │   ├── pricing.spec.ts
+│   │   ├── services-layout.spec.ts
+│   │   └── services.spec.ts
+│   ├── fixtures/
+│   │   └── contact.ts
 │   └── unit/
+│       ├── contact.delivery.test.ts
 │       ├── contact.route.test.ts
 │       ├── contact.schema.test.ts
+│       ├── custom-package.test.ts
 │       └── env.test.ts
 ├── tsconfig.json
 └── vitest.config.ts

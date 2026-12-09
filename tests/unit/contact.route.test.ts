@@ -1,22 +1,34 @@
 import { describe, expect, it } from "vitest";
 import { POST } from "@/app/api/contact/route";
-
-const valid = {
-  name: "Test Person",
-  email: "test@example.com",
-  subject: "Website inquiry",
-  message: "This is a sufficiently detailed test message.",
-};
+import { validSubmission as valid } from "../fixtures/contact";
 
 function request(body: string, headers: Record<string, string> = {}) {
   return new Request("https://example.com/api/contact", {
     method: "POST",
-    headers: { "content-type": "application/json", ...headers },
+    headers: {
+      "content-type": "application/json",
+      origin: "https://example.com",
+      ...headers,
+    },
     body,
   });
 }
 
 describe("contact endpoint", () => {
+  it("handles Next's internal hostname normalization without blocking the browser host", async () => {
+    const response = await POST(
+      new Request("http://localhost:3100/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          host: "127.0.0.1:3100",
+          origin: "http://127.0.0.1:3100",
+        },
+        body: JSON.stringify(valid),
+      }),
+    );
+    expect(response.status).toBe(503);
+  });
   it("never reports delivery for valid input", async () => {
     const response = await POST(request(JSON.stringify(valid)));
     expect(response.status).toBe(503);

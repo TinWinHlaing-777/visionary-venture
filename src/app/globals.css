@@ -3,6 +3,7 @@
 @import "../styles/tokens.css";
 @import "../styles/typography.css";
 @import "../styles/animations.css";
+@import "../styles/surfaces.css";
 
 @custom-variant dark (&:is(.dark *, .surface-inverse *));
 
@@ -41,6 +42,9 @@
 }
 
 @layer base {
+  html {
+    scroll-padding-top: calc(var(--header-height) + 1rem);
+  }
   * {
     @apply border-border;
   }

@@ -1,0 +1,247 @@
+.assurances {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem clamp(1.5rem, 1.8vw, 3.25rem);
+  margin-top: clamp(2rem, 2.5vw, 4.5rem);
+  color: var(--color-dark-gray);
+}
+.assurances li {
+  display: flex;
+  align-items: center;
+  gap: 0.65em;
+  font-size: clamp(0.75rem, 0.8vw, 1.5rem);
+  line-height: 1.5;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.assurances svg {
+  width: 1em;
+  height: 1em;
+  flex-shrink: 0;
+}
+.enquirySection,
+.questionsSection {
+  padding: clamp(3.5rem, 5.6vw, 10rem) var(--editorial-gutter);
+}
+.enquiryLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: clamp(2.5rem, 3.9vw, 7rem);
+  align-items: start;
+}
+.formColumn,
+.sidebar {
+  min-width: 0;
+}
+.formColumn > h2 {
+  font-size: clamp(1.375rem, 1.5vw, 2.75rem);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.025em;
+}
+.formIntroduction {
+  max-width: 42vw;
+  margin: 0.75em 0 clamp(1.75rem, 2vw, 3.5rem);
+  font-size: clamp(1rem, 1vw, 1.875rem);
+  line-height: 1.65;
+  color: var(--color-dark-gray);
+}
+.sidebar {
+  display: grid;
+  gap: clamp(1.25rem, 1.4vw, 2.5rem);
+}
+.panel {
+  padding: clamp(1.5rem, 1.75vw, 3.125rem);
+  border: 1px solid var(--color-light-gray);
+  border-radius: 0.5rem;
+}
+.direct {
+  background: var(--color-off-white);
+}
+.eyebrow {
+  color: var(--muted-foreground);
+  font-size: clamp(0.75rem, 0.8vw, 1.5rem);
+  line-height: 1.5;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+.contactDetails {
+  display: grid;
+  gap: clamp(1rem, 1.15vw, 2rem);
+  margin-top: clamp(1.5rem, 1.75vw, 3.125rem);
+  font-size: clamp(1rem, 1vw, 1.875rem);
+  line-height: 1.5;
+}
+.contactDetails li {
+  display: flex;
+  gap: 0.85em;
+  align-items: start;
+}
+.contactDetails svg {
+  flex-shrink: 0;
+  width: 1em;
+  height: 1em;
+  margin-top: 0.25em;
+}
+.profileIcon {
+  width: 1em;
+  flex-shrink: 0;
+  margin-top: 0.1em;
+  font-weight: 600;
+}
+.contactDetails a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.muted {
+  color: var(--muted-foreground);
+}
+.packages {
+  margin-top: 1rem;
+  font-size: clamp(1rem, 1vw, 1.875rem);
+  line-height: 1.5;
+}
+.packages > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.8em 0;
+}
+.packages > div + div {
+  border-top: 1px solid var(--color-light-gray);
+}
+.packages dd {
+  color: var(--color-dark-gray);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.textLink {
+  display: inline-flex;
+  min-height: 44px;
+  gap: 0.75em;
+  align-items: center;
+  margin-top: 1em;
+  border-bottom: 1px solid var(--color-medium-gray);
+  font-size: clamp(1rem, 1vw, 1.875rem);
+  line-height: 1.5;
+  font-weight: 500;
+}
+.textLink svg {
+  width: 1em;
+  height: 1em;
+}
+.process {
+  display: grid;
+  gap: 1.25em;
+  margin-top: 1.75em;
+  font-size: clamp(1rem, 1vw, 1.875rem);
+  line-height: 1.65;
+  color: var(--color-dark-gray);
+}
+.process li {
+  display: flex;
+  align-items: start;
+  gap: 0.85em;
+}
+.number {
+  flex-shrink: 0;
+  padding-top: 0.2em;
+  font-size: 0.85em;
+  color: var(--muted-foreground);
+  font-variant-numeric: tabular-nums;
+}
+.process strong {
+  color: var(--foreground);
+  font-weight: 500;
+}
+.questionsSection {
+  border-block: 1px solid var(--color-light-gray);
+  background: var(--color-off-white);
+}
+.questionsLayout {
+  --editorial-title-size: clamp(2rem, 3.2vw, 5.75rem);
+  --editorial-description-size: clamp(1rem, 1vw, 1.875rem);
+  display: grid;
+  grid-template-columns: minmax(0, 0.46fr) minmax(0, 1fr);
+  gap: clamp(2rem, 3.9vw, 7rem);
+}
+.questions {
+  border-top: 1px solid var(--color-black);
+}
+.questions li {
+  padding: clamp(1.5rem, 1.7vw, 3rem) 0;
+  border-bottom: 1px solid var(--color-black);
+}
+.questions h3 {
+  font-size: clamp(1.0625rem, 1.15vw, 2.125rem);
+  line-height: 1.5;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+.questions p {
+  margin-top: 0.6em;
+  font-size: clamp(1rem, 1vw, 1.875rem);
+  line-height: 1.7;
+  color: var(--color-dark-gray);
+}
+.confidentiality {
+  padding: clamp(3rem, 4.1vw, 7.375rem) var(--editorial-gutter);
+  color: var(--muted-foreground);
+}
+.confidentiality p {
+  max-width: 56vw;
+  font-size: clamp(0.875rem, 0.85vw, 1.5rem);
+  line-height: 1.7;
+}
+.confidentiality a {
+  display: inline-block;
+  padding-block: 0.3em;
+  color: var(--color-dark-gray);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.context {
+  margin-bottom: 1.5rem;
+  padding: 1.25rem;
+  border: 1px solid var(--color-light-gray);
+  border-radius: 0.5rem;
+  background: var(--color-off-white);
+}
+.context h3 {
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.context p {
+  margin-top: 0.5rem;
+  font-size: 1rem;
+  line-height: 1.65;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 1023px) {
+  .enquiryLayout,
+  .questionsLayout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .formIntroduction,
+  .confidentiality p {
+    max-width: 44rem;
+  }
+}
+@media (max-width: 639px) {
+  .assurances {
+    flex-direction: column;
+  }
+  .packages > div {
+    gap: 0.75rem;
+  }
+  .packages {
+    font-size: 0.9375rem;
+  }
+}

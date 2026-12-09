@@ -1,0 +1,215 @@
+.hero {
+  overflow: clip;
+  padding: clamp(4rem, 5.3vw, 9.5rem) clamp(1.25rem, 2.8vw, 5rem)
+    clamp(3.5rem, 4vw, 8rem);
+  background-color: var(--color-white);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.43fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2rem, 2.8vw, 5rem);
+}
+
+.copy {
+  min-width: 0;
+}
+
+.eyebrow,
+.focusLabel {
+  font-size: clamp(0.75rem, 0.85vw, 1.5rem);
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.eyebrow {
+  color: var(--color-medium-gray);
+}
+
+.title {
+  margin-top: clamp(1.5rem, 1.6vw, 3rem);
+  color: var(--color-black);
+  font-size: clamp(3rem, 5vw, 9rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1;
+}
+
+.title span {
+  display: block;
+}
+
+.introduction {
+  max-width: 40vw;
+  margin-top: clamp(1.5rem, 2vw, 3.5rem);
+  color: var(--color-dark-gray);
+  font-size: clamp(1.125rem, 1.3vw, 2.375rem);
+  line-height: 1.5;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(0.75rem, 0.8vw, 1.5rem);
+  margin-top: clamp(2rem, 2.6vw, 4.75rem);
+}
+
+.action {
+  min-height: clamp(3.25rem, 3.55vw, 6.5rem);
+  padding: 0.75rem clamp(1.25rem, 1.9vw, 3.5rem);
+  border-radius: 2px;
+  font-size: clamp(0.875rem, 1vw, 1.875rem);
+  font-weight: 500;
+}
+
+.actions .action:first-child {
+  background-color: var(--color-charcoal);
+}
+.actions .action:first-child:hover {
+  background-color: var(--color-dark-gray);
+}
+.actions .action:last-child {
+  border-color: var(--color-charcoal);
+}
+
+.tagline {
+  margin-top: clamp(2rem, 2.8vw, 5rem);
+  padding-top: clamp(1.5rem, 1.65vw, 3rem);
+  border-top: 1px solid var(--color-light-gray);
+  color: var(--color-medium-gray);
+  font-size: clamp(0.875rem, 1.05vw, 1.875rem);
+  font-style: italic;
+  line-height: 1.5;
+}
+
+.visual {
+  position: relative;
+  min-width: 0;
+}
+.imageFrame {
+  position: relative;
+  aspect-ratio: 6 / 5;
+  overflow: hidden;
+  background: var(--color-light-gray);
+}
+.image {
+  object-fit: cover;
+}
+
+.orbit {
+  position: absolute;
+  z-index: 1;
+  top: -3.3vw;
+  right: -9%;
+  width: 41%;
+  aspect-ratio: 1;
+  border: 1px solid
+    color-mix(in srgb, var(--color-medium-gray) 35%, transparent);
+  border-radius: 50%;
+  pointer-events: none;
+  transform: rotate(36deg);
+}
+
+.orbit::after {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: clamp(0.3rem, 0.4vw, 0.625rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--color-medium-gray);
+  transform: translate(-50%, -50%);
+  content: "";
+}
+
+@keyframes hero-orbit-turn {
+  from {
+    transform: rotate(36deg);
+  }
+  to {
+    transform: rotate(396deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .orbit {
+    animation: hero-orbit-turn 28s linear infinite;
+  }
+}
+
+.focus {
+  display: flex;
+  min-height: clamp(8.25rem, 8.2vw, 15rem);
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: clamp(1.5rem, 1.65vw, 3rem);
+  background: var(--color-charcoal);
+  color: var(--color-white);
+}
+
+.focus:focus-visible {
+  outline-color: var(--color-white);
+  outline-offset: -5px;
+}
+.focusLabel {
+  margin-bottom: 0.65rem;
+  color: #b0b0b0;
+}
+.focusDescription {
+  max-width: 21em;
+  font-size: clamp(1rem, 1.05vw, 1.875rem);
+  line-height: 1.5;
+}
+.focusArrow {
+  width: clamp(1.25rem, 1.35vw, 2.5rem);
+  height: auto;
+  flex-shrink: 0;
+  margin-bottom: 0.35rem;
+}
+
+@media (max-width: 1023px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4rem;
+  }
+  .title {
+    font-size: clamp(2.75rem, 7.5vw, 4.75rem);
+  }
+  .introduction {
+    max-width: 40rem;
+  }
+  .visual {
+    width: min(100%, 40rem);
+    justify-self: center;
+  }
+  .orbit {
+    top: -7%;
+    right: -5%;
+  }
+  .focusDescription {
+    max-width: 26em;
+  }
+}
+
+@media (max-width: 479px) {
+  .hero {
+    padding-top: 3rem;
+  }
+  .eyebrow {
+    max-width: 24em;
+    letter-spacing: 0.16em;
+  }
+  .title {
+    font-size: clamp(2.25rem, 9.5vw, 3rem);
+    letter-spacing: -0.055em;
+    line-height: 1.04;
+  }
+  .actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

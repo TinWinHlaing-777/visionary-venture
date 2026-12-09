@@ -1,0 +1,92 @@
+.section {
+  --editorial-description-color: var(--muted-foreground);
+  padding: clamp(4rem, 4.2vw, 7.5rem) var(--editorial-gutter)
+    var(--editorial-section-space);
+  background-color: var(--color-black);
+  background-image: radial-gradient(
+    ellipse at 82% 20%,
+    var(--color-charcoal),
+    var(--color-black) 75%
+  );
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2.5rem, 4.5vw, 8rem);
+}
+
+.introduction,
+.audiences {
+  min-width: 0;
+}
+
+.imageFrame {
+  margin-top: clamp(2.5rem, 3vw, 5.5rem);
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 0.1);
+  background: var(--color-charcoal);
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.segments {
+  list-style: none;
+}
+
+.segment {
+  display: grid;
+  grid-template-columns: clamp(1.5rem, 1.4vw, 2.5rem) minmax(0, 1fr);
+  gap: clamp(1rem, 1.4vw, 2.5rem);
+  padding: clamp(2rem, 2.25vw, 4rem) 0;
+  border-bottom: 1px solid rgb(255 255 255 / 0.12);
+}
+
+.number {
+  padding-top: 0.2em;
+  color: var(--muted-foreground);
+  font-size: clamp(0.875rem, 0.95vw, 1.75rem);
+  font-variant-numeric: tabular-nums;
+}
+
+.segment:last-child {
+  border-bottom: 0;
+}
+
+.segmentTitle {
+  font-size: clamp(1.25rem, 1.45vw, 2.625rem);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+.segmentDescription {
+  margin-top: clamp(0.75rem, 0.75vw, 1.375rem);
+  color: var(--muted-foreground);
+  font-size: clamp(1rem, 1.05vw, 1.875rem);
+  line-height: 1.6;
+}
+
+.note {
+  padding-top: clamp(1.75rem, 2.25vw, 4rem);
+  border-top: 1px solid rgb(255 255 255 / 0.45);
+  color: var(--muted-foreground);
+  font-size: clamp(0.875rem, 0.9vw, 1.625rem);
+  line-height: 1.6;
+}
+
+@media (max-width: 1023px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .segment:first-child {
+    padding-top: 0;
+  }
+}

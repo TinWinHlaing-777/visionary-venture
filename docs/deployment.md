@@ -8,6 +8,6 @@ Use a Next.js 16 compatible Node host or Vercel, the Node version in `.nvmrc`, a
 
 Before launch, migrate every Readdy section and asset, replace scaffold pages and the generated favicon, review metadata, set the canonical origin, verify contact fields, implement real delivery plus durable abuse protection, run accessibility/performance checks, and then enable indexing. Health only confirms that the process can serve a response; it does not check external integrations.
 
-Future email configuration may require `RESEND_API_KEY`, `CONTACT_EMAIL_TO` and `CONTACT_EMAIL_FROM`. These are server-only examples, not current requirements. Do not add them to public environment variables. Never log message bodies or credentials. Add a provider only with implemented functionality and validate its required environment then.
+Enquiry delivery is implemented through Resend, Cloudflare Turnstile and a shared Upstash Redis limiter. Both forms are editable; sending activates only after the server environment is configured. See [email setup](contact-email-setup.md). The recipient is configured only in the ignored local environment, and no email credentials or sender domain have been invented. No live delivery has been verified without those credentials.
 
 Security headers set conservative browser defaults. CSP is deliberately deferred until actual script/resource requirements are known. Review dependency advisories, deployment permissions, runtime patches and rate limiting separately; scaffolding alone does not establish production security.

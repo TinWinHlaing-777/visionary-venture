@@ -4,4 +4,5 @@ export const designTokens = {
   gutter: "var(--gutter)",
   sectionSpace: "var(--section-space)",
   duration: "var(--duration-normal)",
+  fadeDuration: "var(--duration-fade)",
 } as const;

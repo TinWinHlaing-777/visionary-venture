@@ -2,15 +2,19 @@ import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
 import { seoConfig } from "@/config/seo";
 
-export function createPageMetadata(title: string, path: string): Metadata {
+export function createPageMetadata(
+  title: string,
+  path: string,
+  description: string = siteConfig.description,
+): Metadata {
   const url = siteConfig.url ? new URL(path, siteConfig.url) : undefined;
   return {
     title,
-    description: siteConfig.description,
+    description,
     ...(url ? { alternates: { canonical: url } } : {}),
     openGraph: {
       title,
-      description: siteConfig.description,
+      description,
       siteName: siteConfig.name,
       type: "website",
       images: siteConfig.url
@@ -21,7 +25,7 @@ export function createPageMetadata(title: string, path: string): Metadata {
     twitter: {
       card: siteConfig.url ? "summary_large_image" : "summary",
       title,
-      description: siteConfig.description,
+      description,
       images: siteConfig.url
         ? [new URL("/opengraph-image", siteConfig.url)]
         : [],

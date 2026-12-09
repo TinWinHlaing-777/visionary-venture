@@ -12,7 +12,7 @@ export const buttonVariants = cva(
         outline:
           "border border-input bg-background hover:bg-accent hover:text-accent-foreground",
         ghost: "hover:bg-accent hover:text-accent-foreground",
-        link: "text-primary underline-offset-4 hover:underline",
+        link: "text-primary underline decoration-transparent underline-offset-4 hover:decoration-current",
       },
       size: {
         default: "px-5 py-2",
@@ -37,6 +37,7 @@ export function Button({
   return (
     <Component
       data-slot="button"
+      data-interactive-action
       className={cn(buttonVariants({ variant, size }), className)}
       {...props}
     />

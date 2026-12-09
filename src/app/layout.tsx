@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Geist } from "next/font/google";
 import { SkipToContent } from "@/components/common/SkipToContent";
+import { ScrollControls } from "@/components/layout/ScrollControls";
 import { siteConfig } from "@/config/site";
 import { createPageMetadata } from "@/lib/metadata";
 import "./globals.css";
@@ -23,6 +24,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <body className="flex min-h-full flex-col">
         <SkipToContent />
         {children}
+        <ScrollControls />
       </body>
     </html>
   );

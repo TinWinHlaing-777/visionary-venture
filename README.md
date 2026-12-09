@@ -4,7 +4,7 @@ Production-oriented Next.js foundation for the official Visionary Venture websit
 
 ## Start
 
-Prerequisites: Node **24.22.3** (Apple Silicon runtime installed under nvm on this machine), pnpm **12.21.0**, and a modern browser. The setup used the existing Xcode Git executable directly because the system Git shim asks for the pending Xcode license; see the verification report for the environment details.
+Prerequisites: Node **24.22.3** (see `.nvmrc`), pnpm **12.21.0**, and a modern browser. Corepack selects the pinned package manager from `package.json`.
 
 ```sh
 nvm install
@@ -49,6 +49,8 @@ Before browser tests, run `pnpm exec playwright install chromium` and `pnpm buil
 See [actual complete tree](docs/folder-structure.md) and [architecture](docs/architecture.md). Future section implementations, hooks, providers and parallax are deliberately deferred instead of populated with filler. No theme switch is required; next-themes is installed per the brief but not mounted. Existing sections use small shared `Reveal` client boundaries with Motion's mini API; content stays server-composed and visible without JavaScript, and reduced-motion settings skip entrances. Conventional static generation is used instead of the starter's Cache Components/Partial Prefetching defaults: portfolio routes are generated only from verified projects, and unknown slugs return a real HTTP 404.
 
 ## Environment and release state
+
+For Vercel, import [the GitHub repository](https://github.com/TinWinHlaing-777/visionary-venture) at the repository root with the Next.js preset and Node 24.x. [vercel.json](vercel.json) configures a frozen install and build using the pinned pnpm through Corepack. No application environment variables are required for a preview build. Follow the [Vercel deployment guide](docs/deployment.md) to configure the domain, live contact delivery and deployment checks. Indexing stays disabled until content and domain approval.
 
 Email delivery uses server-only Resend, Turnstile and Upstash settings documented in [email setup](docs/contact-email-setup.md). Fields stay editable while sending remains unavailable until configured. The optional `NEXT_PUBLIC_SITE_URL` controls the canonical origin: leave it blank until the approved production HTTPS origin is known. Invalid supplied origins fail validation. No canonical URL or absolute social-image URL is emitted without it. The foundation remains noindex through metadata, robots and response headers; the sitemap is empty until the explicit indexing gate is changed.
 

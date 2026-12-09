@@ -3,6 +3,8 @@ import { PayloadTooLargeError, readJsonBody } from "@/lib/server/readJsonBody";
 import { getContactConfig } from "@/features/contact/server/contactConfig";
 
 export const runtime = "nodejs";
+// Allow the sequential verification, limiter and email deadlines to complete.
+export const maxDuration = 30;
 
 const MAX_BODY_BYTES = 32_768;
 const headers = { "Cache-Control": "no-store" };

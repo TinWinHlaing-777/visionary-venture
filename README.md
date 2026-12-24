@@ -1,5 +1,11 @@
 # Visionary Venture
 
+Visionary Venture is a responsive digital business consultancy website built with Next.js, TypeScript, and Tailwind CSS, featuring consulting services, package comparisons, a custom-package builder, insights, accessible navigation, and an enquiry form with server-side validation.
+
+[Live website](https://visionary-venture-official.vercel.app) · [GitHub repository](https://github.com/TinWinHlaing-777/visionary-venture) · [Vercel project](https://vercel.com/tin-win-hlaings-projects/visionary-venture-official)
+
+The deployed website remains under content review, with search indexing disabled. Live enquiry delivery requires the provider configuration described below.
+
 Production-oriented Next.js foundation for the official Visionary Venture website, with the navbar, homepage hero, Our Approach, Consulting Services, Who We Work With, Consulting Process, homepage Pricing, Our Principles, FAQ, homepage Contact and shared footer implemented from supplied design references. The About, Services and Pricing pages are also migrated from their complete supplied references. Pricing presents successive package sections with expanded service explanations, comparison and a custom-package selector. Other website sections remain pending; this is not a public-launch state. Implementation notes: [hero](docs/hero-reference.md), [approach](docs/approach-reference.md), [services](docs/services-reference.md), [audience](docs/audience-reference.md), [consulting process](docs/process-reference.md), [pricing](docs/pricing-reference.md), [principles](docs/principles-reference.md), [FAQ](docs/faq-reference.md) and [homepage Contact](docs/contact-reference.md) and [shared footer](docs/footer-reference.md) and [About page](docs/about-reference.md).
 
 ## Start
@@ -50,13 +56,13 @@ See [actual complete tree](docs/folder-structure.md) and [architecture](docs/arc
 
 ## Environment and release state
 
-For Vercel, import [the GitHub repository](https://github.com/TinWinHlaing-777/visionary-venture) at the repository root with the Next.js preset and Node 24.x. [vercel.json](vercel.json) configures a frozen install and build using the pinned pnpm through Corepack. No application environment variables are required for a preview build. Follow the [Vercel deployment guide](docs/deployment.md) to configure the domain, live contact delivery and deployment checks. Indexing stays disabled until content and domain approval.
+Vercel hosts this website in the existing [visionary-venture-official project](https://vercel.com/tin-win-hlaings-projects/visionary-venture-official), using the repository root, Next.js preset and Node 24.x. [vercel.json](vercel.json) configures a frozen install and build using the pinned pnpm through Corepack. No application environment variables are required for a preview build. Follow the [Vercel deployment guide](docs/deployment.md) for direct deployment, Git integration access, domain configuration, live contact delivery and deployment checks. Indexing stays disabled until content and domain approval.
 
 Email delivery uses server-only Resend, Turnstile and Upstash settings documented in [email setup](docs/contact-email-setup.md). Fields stay editable while sending remains unavailable until configured. The optional `NEXT_PUBLIC_SITE_URL` controls the canonical origin: leave it blank until the approved production HTTPS origin is known. Invalid supplied origins fail validation. No canonical URL or absolute social-image URL is emitted without it. The foundation remains noindex through metadata, robots and response headers; the sitemap is empty until the explicit indexing gate is changed.
 
 The homepage and standalone Contact page share an editable nine-field enquiry form. Client and server validation, consent, same-origin JSON, server-verified Turnstile, a durable atomic Redis limiter and Resend delivery are implemented. Only provider acceptance reports success; failures retain customer input. Package/service context and full custom briefs are included in the email. No live delivery has been verified without credentials. `.env.local` is ignored, while `.env.example` documents configuration. See [email setup](docs/contact-email-setup.md) for local testing before choosing a domain.
 
-Resend is integrated through its HTTP API without a new SDK dependency. No GSAP, Zustand, React Query or Three.js integration is installed. The original Readdy preview could not be read during setup. No original marketing content or business details were fabricated. The generated Next.js favicon remains a development asset pending approved artwork. shadcn's registry timed out from this host, so its documented manual setup was used; see [development guide](docs/development-guide.md) for provenance and version compatibility.
+Resend is integrated through its HTTP API without a new SDK dependency. No GSAP, Zustand, React Query or Three.js integration is installed. The original Readdy preview could not be read during setup. No original marketing content or business details were fabricated. The favicon displays the existing approved Visionary Venture logo. shadcn's registry timed out from this host, so its documented manual setup was used; see [development guide](docs/development-guide.md) for provenance and version compatibility.
 
 ## Documentation
 

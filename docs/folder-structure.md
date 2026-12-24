@@ -1,6 +1,6 @@
 # Generated folder structure
 
-Actual tracked-intended source files and reserved directories. Local `.env.local` also exists and is ignored. Generated build/dependency/test output is excluded. Empty future directories use `.gitkeep`; no fake business modules are created. `favicon.ico` is retained instead of inventing `icon.png`. Theme/provider/hooks/parallax files and business-section components will be added when a real implementation calls for them.
+Actual tracked-intended source files and reserved directories. Local `.env.local` also exists and is ignored. Generated build/dependency/test output is excluded. Empty future directories use `.gitkeep`; no fake business modules are created. `icon.svg` displays the approved brand logo as the favicon. Theme/provider/hooks/parallax files and business-section components will be added when a real implementation calls for them.
 
 ```text
 Visionary_Venture_Offical_Webpage/
@@ -46,7 +46,9 @@ Visionary_Venture_Offical_Webpage/
 ├── public/
 │   ├── file.svg
 │   ├── fonts/
-│   │   └── .gitkeep
+│   │   ├── .gitkeep
+│   │   ├── Geist-OFL.txt
+│   │   └── Geist-Variable.woff2
 │   ├── globe.svg
 │   ├── icons/
 │   │   └── .gitkeep
@@ -115,7 +117,7 @@ Visionary_Venture_Offical_Webpage/
 │   │   │   └── health/
 │   │   │       └── route.ts
 │   │   ├── error.tsx
-│   │   ├── favicon.ico
+│   │   ├── icon.svg
 │   │   ├── globals.css
 │   │   ├── layout.tsx
 │   │   ├── not-found.tsx

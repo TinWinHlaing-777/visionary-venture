@@ -1,6 +1,29 @@
 # Deploy to Vercel
 
-The repository is configured for a Vercel Git import. Preparing this configuration does not create a Vercel project or deployment. Existing content and domain approval gates remain in place: metadata, `robots.txt` and response headers prevent indexing, and the sitemap stays empty. Portfolio and legal scaffolds still need review before the finished business site is launched.
+The website is hosted in the existing `visionary-venture-official` Vercel project. Existing content and domain approval gates remain in place: metadata, `robots.txt` and response headers prevent indexing, and the sitemap stays empty. Portfolio and legal scaffolds still need review before the finished business site is launched.
+
+## Connected project
+
+| Setting           | Value                                                                                                |
+| ----------------- | ---------------------------------------------------------------------------------------------------- |
+| GitHub repository | [TinWinHlaing-777/visionary-venture](https://github.com/TinWinHlaing-777/visionary-venture)          |
+| Vercel project    | [visionary-venture-official](https://vercel.com/tin-win-hlaings-projects/visionary-venture-official) |
+| Website           | [visionary-venture-official.vercel.app](https://visionary-venture-official.vercel.app)               |
+| Vercel team       | `tin-win-hlaings-projects`                                                                           |
+| Production branch | `main`                                                                                               |
+| Root directory    | Repository root (`.`)                                                                                |
+| Framework/runtime | Next.js / Node.js 24.x                                                                               |
+
+The Vercel project name differs from the GitHub repository name. This application's source and history live in `visionary-venture`. The separate `visionary-venture-official` starter repository is not the application source. Vercel's existing GitHub installation currently has restricted repository access and cannot connect to `visionary-venture`; automatic deployments from this application's Git pushes require that access to be configured first.
+
+Until Git integration is configured, push verified changes to `visionary-venture` on `main`, then deploy the same checkout directly to the existing Vercel project:
+
+```sh
+vercel link --project visionary-venture-official --scope tin-win-hlaings-projects
+vercel deploy --prod --scope tin-win-hlaings-projects
+```
+
+Verify `.vercel/project.json` identifies project `prj_hD5XYb0G7zaUMJCaSGFIKjP3LdUJ` in team `team_DCoPUAfiCIezZ2oeQKbWt9Ml` before deploying. This local link is ignored by Git. Use a current Vercel CLI if an older version cannot complete project linking.
 
 ## Import the repository
 
@@ -67,7 +90,7 @@ After Vercel reports a successful deployment:
 - Confirm `X-Robots-Tag: noindex, nofollow`, noindex metadata and the disallow rule in `/robots.txt` remain present. These are indexing controls, not access protection; use Vercel Deployment Protection if the review deployment must be private.
 - Check the build logs show the pinned pnpm version and Node 24. If a deployment fails, correct configuration and redeploy the same commit or roll back to a known working deployment.
 
-Before enabling search indexing, finish the outstanding content and domain review in [the content inventory](content-inventory.md), replace development scaffold content and the generated favicon, and verify live contact delivery. Enabling indexing is a separate approved release change.
+Before enabling search indexing, finish the outstanding content and domain review in [the content inventory](content-inventory.md), replace development scaffold content, and verify live contact delivery. Enabling indexing is a separate approved release change.
 
 ## Other Node hosts
 
